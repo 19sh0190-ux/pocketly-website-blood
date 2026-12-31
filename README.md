@@ -54,7 +54,7 @@ blood build -o pocketly-blood
 ## Verify
 
 ```sh
-blood pkg fetch --frozen
+blood pkg fetch
 blood check
 blood test
 blood build -o pocketly-blood
