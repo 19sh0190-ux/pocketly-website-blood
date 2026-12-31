@@ -38,8 +38,8 @@ jobs:
 
       - name: Build binary and static site
         run: |
-          blood build -o pocketly-blood
-          ./pocketly-blood build dist
+          blood build -o pocketly-website-blood
+          ./pocketly-website-blood build dist
 
       - name: Verify committed dist/ is up to date
         run: |

@@ -1,4 +1,4 @@
-namespace pocketly_blood
+namespace pocketly_website_blood
 
 // ---------------------------------------------------------------------------
 // Bottom of the page: download cards, developer quick-start, footer and the
@@ -91,8 +91,8 @@ npm run build
 npx cap sync android
 cd android &amp;&amp; ./gradlew assembleDebug</code></pre>
             <pre class="code-block" data-code-panel="blood" hidden><code><span class="c-dim"># serve this site from the Blood program</span>
-git clone https://github.com/19sh0190-ux/pocketly-blood.git
-cd pocketly-blood
+git clone https://github.com/19sh0190-ux/pocketly-website-blood.git
+cd pocketly-website-blood
 blood run . -- --port 8124
 
 <span class="c-dim"># or render the static site into dist/</span>

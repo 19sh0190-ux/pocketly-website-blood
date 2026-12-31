@@ -1,7 +1,7 @@
-namespace pocketly_blood
+namespace pocketly_website_blood
 
 // ---------------------------------------------------------------------------
-// Pocketly Blood — page assembler
+// Pocketly Website Blood — page assembler
 //
 // `render_page` is the single source of truth for the HTML document. The
 // HTTP server and the static-site generator both call it, so `blood run .`

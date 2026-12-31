@@ -1,4 +1,4 @@
-namespace pocketly_blood
+namespace pocketly_website_blood
 
 // ---------------------------------------------------------------------------
 // Top of the page: document head, sticky navigation, hero and stats strip.
@@ -25,7 +25,7 @@ pub fn head() -> str {
   <link rel="preload" href="fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <meta name="generator" content="Pocketly Blood — rendered by the Blood compiler">
+  <meta name="generator" content="Pocketly Website Blood — rendered by the Blood compiler">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

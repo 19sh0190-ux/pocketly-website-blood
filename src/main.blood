@@ -1,11 +1,11 @@
-namespace pocketly_blood
+namespace pocketly_website_blood
 
 // ---------------------------------------------------------------------------
-// Pocketly Blood — CLI entry point, HTTP server and static-site builder.
+// Pocketly Website Blood — CLI entry point, HTTP server and static-site builder.
 //
-//   pocketly-blood                 serve the rendered site on 127.0.0.1:8124
-//   pocketly-blood --port 9000     serve on another port
-//   pocketly-blood build [DIR]     write the static site (default: dist/)
+//   pocketly-website-blood                 serve the rendered site on 127.0.0.1:8124
+//   pocketly-website-blood --port 9000     serve on another port
+//   pocketly-website-blood build [DIR]     write the static site (default: dist/)
 // ---------------------------------------------------------------------------
 
 const DEFAULT_PORT: u16 = 8124
@@ -59,7 +59,7 @@ fn asset_response(name: str, content_type: str, cache: str) -> http.Response nee
             .with_header("Cache-Control", cache)
             .with_header("X-Content-Type-Options", "nosniff")
     } else {
-        http.Response.text(503, "Asset unavailable. Start the server from the pocketly-blood repository root.\n")
+        http.Response.text(503, "Asset unavailable. Start the server from the pocketly-website-blood repository root.\n")
             .with_content_type("text/plain; charset=utf-8")
     }
 }
@@ -148,16 +148,16 @@ pub fn build_site(out_dir: str) -> () needs { std.sys.Fs } fails { std.sys.IoErr
 
 fn print_help() needs { std.sys.Stdio } {
     std.sys.Stdio.write_out("""
-Pocketly Blood — the Pocketly landing site, rendered and served by Blood.
+Pocketly Website Blood — the Pocketly landing site, rendered and served by Blood.
 
 Usage:
-  pocketly-blood [--port N]       Serve the site on 127.0.0.1 (default port 8124)
-  pocketly-blood serve [PORT]     Same as above, with an optional port
-  pocketly-blood build [OUT_DIR]  Render the static site into OUT_DIR (default: dist)
-  pocketly-blood version          Print the version
-  pocketly-blood help             Show this help
+  pocketly-website-blood [--port N]       Serve the site on 127.0.0.1 (default port 8124)
+  pocketly-website-blood serve [PORT]     Same as above, with an optional port
+  pocketly-website-blood build [OUT_DIR]  Render the static site into OUT_DIR (default: dist)
+  pocketly-website-blood version          Print the version
+  pocketly-website-blood help             Show this help
 
-Run it from the pocketly-blood repository root so the assets/ directory can be found.
+Run it from the pocketly-website-blood repository root so the assets/ directory can be found.
 """) ?? ()
 }
 
@@ -182,7 +182,7 @@ pub fn main() -> u8 {
             return 0
         }
         if command == "version" || command == "--version" || command == "-V" {
-            std.sys.Stdio.write_out("pocketly-blood $VERSION\n") ?? ()
+            std.sys.Stdio.write_out("pocketly-website-blood $VERSION\n") ?? ()
             return 0
         }
         if command == "build" {
@@ -192,7 +192,7 @@ pub fn main() -> u8 {
                 std.sys.Stdio.eprintln("Build failed: $e")
                 return 1
             }
-            std.sys.Stdio.write_out("Rendered Pocketly Blood into $out_dir/ (index.html, 404.html, assets, robots.txt, sitemap.xml)\n") ?? ()
+            std.sys.Stdio.write_out("Rendered Pocketly Website Blood into $out_dir/ (index.html, 404.html, assets, robots.txt, sitemap.xml)\n") ?? ()
             return 0
         }
         if command == "serve" || command == "dev" || command == "--port" || command == "-p" || command == "port" {
@@ -206,10 +206,10 @@ pub fn main() -> u8 {
             }
             let loaded = try SiteAssets.load()
             if loaded is .Err(e) {
-                std.sys.Stdio.eprintln("Could not load assets/ — run pocketly-blood from the repository root ($e)")
+                std.sys.Stdio.eprintln("Could not load assets/ — run pocketly-website-blood from the repository root ($e)")
                 return 1
             }
-            std.sys.Stdio.write_out("Pocketly Blood is serving http://127.0.0.1:$port/ (Ctrl-C to stop)\n") ?? ()
+            std.sys.Stdio.write_out("Pocketly Website Blood is serving http://127.0.0.1:$port/ (Ctrl-C to stop)\n") ?? ()
             let serve_code = try {
                 http.serve(port)?
                 0u8

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://19sh0190-ux.github.io/pocketly-blood/sitemap.xml
+Sitemap: https://19sh0190-ux.github.io/pocketly-website-blood/sitemap.xml

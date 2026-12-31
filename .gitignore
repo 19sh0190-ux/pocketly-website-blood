@@ -1,6 +1,6 @@
 # Blood build output binary
-/pocketly-blood
-/pocketly-blood.exe
+/pocketly-website-blood
+/pocketly-website-blood.exe
 
 # Local logs
 *.log

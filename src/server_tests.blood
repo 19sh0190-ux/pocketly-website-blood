@@ -1,4 +1,4 @@
-namespace pocketly_blood
+namespace pocketly_website_blood
 
 // ---------------------------------------------------------------------------
 // HTTP and static-build tests.
@@ -100,7 +100,7 @@ fn built_bytes(out: str, name: str) -> Vec<u8> needs { std.sys.Fs } {
 
 test "static build writes the page, crawler files and copied assets to disk" {
     provide { std.sys.SystemFs, std.sys.SystemEnv } {
-        let root = std.test.TempDir.with_prefix("pocketly-blood-")?
+        let root = std.test.TempDir.with_prefix("pocketly-website-blood-")?
         let out = root.join("dist") catch {
             e => {
                 root.close_quiet()

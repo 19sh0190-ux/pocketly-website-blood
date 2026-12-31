@@ -1,7 +1,7 @@
-namespace pocketly_blood
+namespace pocketly_website_blood
 
 // ---------------------------------------------------------------------------
-// Pocketly Blood — shared content and links
+// Pocketly Website Blood — shared content and links
 //
 // The marketing copy lives here as data and is rendered to HTML by the
 // Blood functions in site_*.blood. Keeping the copy in Blood (rather than a
@@ -13,10 +13,10 @@ pub const AI_URL: str = "https://ai.pocketly.is-a.dev/"
 pub const WEB_REPO_URL: str = "https://github.com/19sh0190-ux/pocketly"
 pub const ANDROID_REPO_URL: str = "https://github.com/19sh0190-ux/pocketly-android"
 pub const ISSUES_URL: str = "https://github.com/19sh0190-ux/pocketly/issues"
-pub const BLOOD_REPO_URL: str = "https://github.com/19sh0190-ux/pocketly-blood"
+pub const BLOOD_REPO_URL: str = "https://github.com/19sh0190-ux/pocketly-website-blood"
 pub const ANDROID_ACTIONS_URL: str = "https://github.com/19sh0190-ux/pocketly-android/actions/workflows/android.yml"
 pub const ANDROID_PREVIEW_URL: str = "https://19sh0190-ux.github.io/pocketly-android/"
-pub const SITE_URL: str = "https://19sh0190-ux.github.io/pocketly-blood/"
+pub const SITE_URL: str = "https://19sh0190-ux.github.io/pocketly-website-blood/"
 pub const AUTHOR_URL: str = "https://github.com/19sh0190-ux"
 
 pub struct Stat {

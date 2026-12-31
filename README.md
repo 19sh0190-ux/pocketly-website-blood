@@ -1,10 +1,10 @@
-# Pocketly Blood
+# Pocketly Website Blood
 
 A Blood-language recreation of the [Pocketly landing site](https://pocketly.is-a.dev/) — the showcase for Pocketly, a free shopping and budgeting app with 13 practical money tools.
 
 The page is **rendered, served, and built by Blood** (0.0.28), not a checked-in HTML file. The visual design, stylesheet, fonts, logo, and interactions are kept faithful to the original site.
 
-Live site: **https://19sh0190-ux.github.io/pocketly-blood/**
+Live site: **https://19sh0190-ux.github.io/pocketly-website-blood/**
 
 ## How Blood is used
 
@@ -32,11 +32,11 @@ blood run . -- --port 8124
 Or build a standalone binary and use the CLI:
 
 ```sh
-blood build -o pocketly-blood
-./pocketly-blood                       # serve on http://127.0.0.1:8124/
-./pocketly-blood --port 9000           # serve on another port
-./pocketly-blood build dist            # render the static site into dist/
-./pocketly-blood help
+blood build -o pocketly-website-blood
+./pocketly-website-blood                       # serve on http://127.0.0.1:8124/
+./pocketly-website-blood --port 9000           # serve on another port
+./pocketly-website-blood build dist            # render the static site into dist/
+./pocketly-website-blood help
 ```
 
 ### Routes
@@ -57,8 +57,8 @@ blood build -o pocketly-blood
 blood pkg fetch
 blood check
 blood test
-blood build -o pocketly-blood
-./pocketly-blood build dist
+blood build -o pocketly-website-blood
+./pocketly-website-blood build dist
 ```
 
 ## Project layout

@@ -1,4 +1,4 @@
-namespace pocketly_blood
+namespace pocketly_website_blood
 
 // ---------------------------------------------------------------------------
 // Content tests for the Blood-rendered landing page.
@@ -19,7 +19,7 @@ test "page renders the document shell, metadata and canonical URL" {
     assert std.text.contains(doc, "<meta charset=\"utf-8\">")
     assert std.text.contains(doc, "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">")
     assert std.text.contains(doc, "<link rel=\"canonical\" href=\"$SITE_URL\">")
-    assert std.text.contains(doc, "<meta name=\"generator\" content=\"Pocketly Blood")
+    assert std.text.contains(doc, "<meta name=\"generator\" content=\"Pocketly Website Blood")
     assert std.text.contains(doc, "<link rel=\"stylesheet\" href=\"styles.css\">")
     assert std.text.contains(doc, "<script src=\"script.js\"></script>")
     assert std.text.contains(doc, "</html>")
