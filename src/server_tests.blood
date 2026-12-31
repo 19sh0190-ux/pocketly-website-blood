@@ -32,30 +32,31 @@ test "in-memory server answers the landing page and every static asset" {
         assert css.status == 200u16
         assert css.header("Content-Type") == .Some("text/css; charset=utf-8")
         assert css.header("Cache-Control") == .Some("public, max-age=300")
-        assert css.body.len() == 64244u64
+        assert css.body == std.sys.Fs.read("assets/styles.css")?
 
         let js = srv.get("/script.js")
         assert js.status == 200u16
         assert js.header("Content-Type") == .Some("text/javascript; charset=utf-8")
-        assert js.body.len() == 3190u64
+        assert js.body == std.sys.Fs.read("assets/script.js")?
 
+        let source_icon = std.sys.Fs.read("assets/icon.svg")?
         for target in ["/icon.svg", "/favicon.ico"] {
             let icon = srv.get(target)
             assert icon.status == 200u16
             assert icon.header("Content-Type") == .Some("image/svg+xml")
-            assert icon.body.len() == 1011u64
+            assert icon.body == source_icon
         }
 
         let inter = srv.get("/fonts/inter-latin-variable.woff2")
         assert inter.status == 200u16
         assert inter.header("Content-Type") == .Some("font/woff2")
         assert inter.header("Cache-Control") == .Some("public, max-age=31536000, immutable")
-        assert inter.body.len() == 48368u64
+        assert inter.body == std.sys.Fs.read("assets/fonts/inter-latin-variable.woff2")?
 
         let jakarta = srv.get("/fonts/plus-jakarta-sans-latin-variable.woff2")
         assert jakarta.status == 200u16
         assert jakarta.header("Content-Type") == .Some("font/woff2")
-        assert jakarta.body.len() == 27348u64
+        assert jakarta.body == std.sys.Fs.read("assets/fonts/plus-jakarta-sans-latin-variable.woff2")?
     }
 }
 
@@ -129,10 +130,10 @@ test "static build writes the page, crawler files and copied assets to disk" {
         assert missing == not_found_page()
         assert robots == robots_txt()
         assert sitemap == sitemap_xml()
-        assert css.len() == 64244u64
-        assert js.len() == 3190u64
-        assert icon.len() == 1011u64
-        assert inter.len() == 48368u64
-        assert jakarta.len() == 27348u64
+        assert css == built_bytes("assets", "styles.css") && css.len() > 1000u64
+        assert js == built_bytes("assets", "script.js") && js.len() > 1000u64
+        assert icon == built_bytes("assets", "icon.svg") && icon.len() > 100u64
+        assert inter == built_bytes("assets/fonts", "inter-latin-variable.woff2") && inter.len() > 10000u64
+        assert jakarta == built_bytes("assets/fonts", "plus-jakarta-sans-latin-variable.woff2") && jakarta.len() > 10000u64
     }
 }
