@@ -1,0 +1,138 @@
+namespace pocketly_blood
+
+// ---------------------------------------------------------------------------
+// HTTP and static-build tests.
+//
+// The server tests dispatch real HTTP/1.1 requests through http.TestServer,
+// so route wiring, headers and bodies are exercised without opening a socket.
+// ---------------------------------------------------------------------------
+
+test "in-memory server answers the landing page and every static asset" {
+    provide { std.sys.SystemFs, Pocketly.Assets, SiteApp, http.Exchange.FromApp } {
+        let loaded = try SiteAssets.load()
+        assert loaded is .Ok(_)
+        let srv: http.TestServer = http.TestServer.new()?
+
+        let home = srv.get("/")
+        assert home.status == 200u16
+        assert home.header("Content-Type") == .Some("text/html; charset=utf-8")
+        assert home.header("Cache-Control") == .Some("no-cache")
+        assert home.header("X-Content-Type-Options") == .Some("nosniff")
+        assert home.header("Referrer-Policy") == .Some("strict-origin-when-cross-origin")
+        let body = home.body_text()?
+        assert std.text.contains(body, "<title>Pocketly — Shop smarter with every rupee</title>")
+        assert std.text.count(body, "class=\"tool-card") == 13
+        assert std.text.contains(body, "Shop smarter<br>with <em>every rupee.</em>")
+
+        let alias = srv.get("/index.html")
+        assert alias.status == 200u16
+        assert alias.body_text()? == body
+
+        let css = srv.get("/styles.css")
+        assert css.status == 200u16
+        assert css.header("Content-Type") == .Some("text/css; charset=utf-8")
+        assert css.header("Cache-Control") == .Some("public, max-age=300")
+        assert css.body.len() == 64244u64
+
+        let js = srv.get("/script.js")
+        assert js.status == 200u16
+        assert js.header("Content-Type") == .Some("text/javascript; charset=utf-8")
+        assert js.body.len() == 3190u64
+
+        for target in ["/icon.svg", "/favicon.ico"] {
+            let icon = srv.get(target)
+            assert icon.status == 200u16
+            assert icon.header("Content-Type") == .Some("image/svg+xml")
+            assert icon.body.len() == 1011u64
+        }
+
+        let inter = srv.get("/fonts/inter-latin-variable.woff2")
+        assert inter.status == 200u16
+        assert inter.header("Content-Type") == .Some("font/woff2")
+        assert inter.header("Cache-Control") == .Some("public, max-age=31536000, immutable")
+        assert inter.body.len() == 48368u64
+
+        let jakarta = srv.get("/fonts/plus-jakarta-sans-latin-variable.woff2")
+        assert jakarta.status == 200u16
+        assert jakarta.header("Content-Type") == .Some("font/woff2")
+        assert jakarta.body.len() == 27348u64
+    }
+}
+
+test "in-memory server answers health, crawler files and a styled 404" {
+    provide { std.sys.SystemFs, Pocketly.Assets, SiteApp, http.Exchange.FromApp } {
+        let loaded = try SiteAssets.load()
+        assert loaded is .Ok(_)
+        let srv: http.TestServer = http.TestServer.new()?
+
+        let health = srv.get("/healthz")
+        assert health.status == 200u16
+        assert health.body_text()? == "ok\n"
+
+        let robots = srv.get("/robots.txt")
+        assert robots.status == 200u16
+        assert robots.header("Content-Type") == .Some("text/plain; charset=utf-8")
+        assert std.text.contains(robots.body_text()?, "Sitemap: ${SITE_URL}sitemap.xml")
+
+        let sitemap = srv.get("/sitemap.xml")
+        assert sitemap.status == 200u16
+        assert sitemap.header("Content-Type") == .Some("application/xml; charset=utf-8")
+        assert std.text.contains(sitemap.body_text()?, "<loc>$SITE_URL</loc>")
+
+        let missing = srv.get("/definitely-not-a-page")
+        assert missing.status == 404u16
+        assert missing.header("Content-Type") == .Some("text/html; charset=utf-8")
+        assert std.text.contains(missing.body_text()?, "Page not found — Pocketly")
+
+        let wrong_method = srv.call(http.TestReq.post("/"))
+        assert wrong_method.status == 405u16
+    }
+}
+
+fn built_file(out: str, name: str) -> str needs { std.sys.Fs } {
+    std.sys.Fs.read_text(std.path.join(out, name)) catch { _ => "" }
+}
+
+fn built_bytes(out: str, name: str) -> Vec<u8> needs { std.sys.Fs } {
+    std.sys.Fs.read(std.path.join(out, name)) catch { _ => Vec.new() }
+}
+
+test "static build writes the page, crawler files and copied assets to disk" {
+    provide { std.sys.SystemFs, std.sys.SystemEnv } {
+        let root = std.test.TempDir.with_prefix("pocketly-blood-")?
+        let out = root.join("dist") catch {
+            e => {
+                root.close_quiet()
+                fail e
+            }
+        }
+
+        let first = try build_site(out)
+        let index = built_file(out, "index.html")
+        let missing = built_file(out, "404.html")
+        let robots = built_file(out, "robots.txt")
+        let sitemap = built_file(out, "sitemap.xml")
+        let css = built_bytes(out, "styles.css")
+        let js = built_bytes(out, "script.js")
+        let icon = built_bytes(out, "icon.svg")
+        let inter = built_bytes(out, "fonts/inter-latin-variable.woff2")
+        let jakarta = built_bytes(out, "fonts/plus-jakarta-sans-latin-variable.woff2")
+
+        // A second run must overwrite the same tree without errors.
+        let second = try build_site(out)
+        root.close()?
+
+        assert first is .Ok(_)
+        assert second is .Ok(_)
+        assert std.text.starts_with(index, "<!doctype html>")
+        assert index == render_page()
+        assert missing == not_found_page()
+        assert robots == robots_txt()
+        assert sitemap == sitemap_xml()
+        assert css.len() == 64244u64
+        assert js.len() == 3190u64
+        assert icon.len() == 1011u64
+        assert inter.len() == 48368u64
+        assert jakarta.len() == 27348u64
+    }
+}

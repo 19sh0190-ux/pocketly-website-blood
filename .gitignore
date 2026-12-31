@@ -1,0 +1,10 @@
+# Blood build output binary
+/pocketly-blood
+/pocketly-blood.exe
+
+# Local logs
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

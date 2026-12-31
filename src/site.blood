@@ -1,0 +1,25 @@
+namespace pocketly_blood
+
+// ---------------------------------------------------------------------------
+// Pocketly Blood — page assembler
+//
+// `render_page` is the single source of truth for the HTML document. The
+// HTTP server and the static-site generator both call it, so `blood run .`
+// and the GitHub Pages build always publish the same page.
+// ---------------------------------------------------------------------------
+
+pub fn render_page() -> str {
+    let out = head()
+    out.push(header())
+    out.push("\n  <main id=\"main\">\n")
+    out.push(hero())
+    out.push(stats_strip())
+    out.push(what_section())
+    out.push(platforms_section())
+    out.push(tools_section())
+    out.push(why_section())
+    out.push(download_section())
+    out.push("  </main>\n\n")
+    out.push(footer())
+    out
+}

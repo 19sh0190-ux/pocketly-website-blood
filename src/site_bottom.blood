@@ -1,0 +1,210 @@
+namespace pocketly_blood
+
+// ---------------------------------------------------------------------------
+// Bottom of the page: download cards, developer quick-start, footer and the
+// generated crawler files.
+// ---------------------------------------------------------------------------
+
+pub fn download_section() -> str {
+    """
+    <!-- DOWNLOAD -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Get Pocketly</p>
+            <h2 class="section-title">Start saving <em>smarter</em> today.</h2>
+          </div>
+          <p class="section-lede">Choose the web app for instant access, or the Android app for a native installable shell.</p>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card web reveal">
+            <div class="download-top">
+              <span class="platform-icon web">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.4 4 5.5 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.5-4-9s1.4-6.6 4-9Z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <span class="platform-tag">Web app · PWA</span>
+            </div>
+            <h3>Open in your browser</h3>
+            <p>No download needed. Works on Android, iPhone, iPad, Windows, macOS, and Linux.</p>
+            <a class="btn btn-primary btn-wide" href="$APP_URL" target="_blank" rel="noopener">Launch Pocketly web app
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M6 14 14 6m0 0H8m6 0v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <ul class="mini-steps">
+              <li><strong>Install it:</strong> use <em>Install app</em> in Chrome or Edge, or <em>Share → Add to Home Screen</em> in Safari.</li>
+              <li><strong>Go offline:</strong> keep the app open for the first load so the service worker can cache it.</li>
+            </ul>
+          </article>
+
+          <article class="download-card android reveal">
+            <div class="download-top">
+              <span class="platform-icon android">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6" stroke="currentColor" stroke-width="1.7"/><path d="M10 5.5h4M11 18.5h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <span class="platform-tag green">Android · Capacitor</span>
+            </div>
+            <h3>Install the Android app</h3>
+            <p>The debug APK is built on every push to <code>main</code> and can be downloaded from GitHub Actions.</p>
+            <a class="btn btn-green btn-wide" href="$ANDROID_ACTIONS_URL" target="_blank" rel="noopener">Get the APK from Actions
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M6 14 14 6m0 0H8m6 0v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <ul class="mini-steps">
+              <li><strong>On your phone:</strong> open the latest successful workflow run and download the <em>app-debug</em> artifact, then allow install from unknown sources.</li>
+              <li><strong>Prefer the browser on Android?</strong> The <a href="$ANDROID_PREVIEW_URL" target="_blank" rel="noopener">Android web preview</a> serves the same bundled files.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="build-card reveal">
+          <div>
+            <p class="eyebrow">For developers</p>
+            <h3>Run or build it yourself</h3>
+            <p>The web app has no build step. The Android app uses Capacitor and npm scripts; full instructions live in each repository's README. This landing page, meanwhile, is rendered and served by a Blood program.</p>
+            <div class="build-links">
+              <a class="text-link" href="$WEB_REPO_URL" target="_blank" rel="noopener">Web repository →</a>
+              <a class="text-link" href="$ANDROID_REPO_URL" target="_blank" rel="noopener">Android repository →</a>
+              <a class="text-link" href="$BLOOD_REPO_URL" target="_blank" rel="noopener">Blood source →</a>
+              <a class="text-link" href="$ISSUES_URL" target="_blank" rel="noopener">Report an issue →</a>
+            </div>
+          </div>
+          <div class="code-window" aria-label="Example commands">
+            <div class="code-top">
+              <span class="code-window-title">Quick start</span>
+              <div class="code-tabs">
+                <button type="button" class="code-tab active" data-code-tab="web" aria-pressed="true">Web</button>
+                <button type="button" class="code-tab" data-code-tab="android" aria-pressed="false">Android</button>
+                <button type="button" class="code-tab" data-code-tab="blood" aria-pressed="false">Blood</button>
+              </div>
+            </div>
+            <pre class="code-block" data-code-panel="web"><code><span class="c-dim"># clone and open the web app</span>
+git clone https://github.com/19sh0190-ux/pocketly.git
+<span class="c-dim"># open index.html in your browser — no build step</span></code></pre>
+            <pre class="code-block" data-code-panel="android" hidden><code><span class="c-dim"># set up and sync the Android project</span>
+git clone https://github.com/19sh0190-ux/pocketly-android.git
+npm ci
+npm run android:sync
+npm run android:open
+
+<span class="c-dim"># or build a debug APK from the command line</span>
+npm run build
+npx cap sync android
+cd android &amp;&amp; ./gradlew assembleDebug</code></pre>
+            <pre class="code-block" data-code-panel="blood" hidden><code><span class="c-dim"># serve this site from the Blood program</span>
+git clone https://github.com/19sh0190-ux/pocketly-blood.git
+cd pocketly-blood
+blood run . -- --port 8124
+
+<span class="c-dim"># or render the static site into dist/</span>
+blood run . -- build dist</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+"""
+}
+
+pub fn footer() -> str {
+    """
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Pocketly home">
+            <img src="icon.svg?v=gold" width="40" height="40" alt="">
+            <span>Pocketly</span>
+          </a>
+          <p>Shop smarter with every rupee. Free, private, and built for everyday Indian shopping.</p>
+          <div class="footer-badges">
+            <span>Web · PWA</span>
+            <span>Android · APK</span>
+            <span>Rendered in Blood</span>
+            <span>Open source</span>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <nav aria-label="Product links">
+              <a href="$APP_URL" target="_blank" rel="noopener">Web app</a>
+              <a href="$ANDROID_REPO_URL" target="_blank" rel="noopener">Android app</a>
+              <a href="$AI_URL" target="_blank" rel="noopener">Pocketly AI</a>
+              <a href="#tools">13 tools</a>
+              <a href="#download">Download</a>
+            </nav>
+          </div>
+          <div class="footer-col">
+            <h4>Developers</h4>
+            <nav aria-label="Developer links">
+              <a href="$WEB_REPO_URL" target="_blank" rel="noopener">Web source</a>
+              <a href="$ANDROID_REPO_URL" target="_blank" rel="noopener">Android source</a>
+              <a href="$BLOOD_REPO_URL" target="_blank" rel="noopener">Blood source</a>
+              <a href="$ISSUES_URL" target="_blank" rel="noopener">Report a bug</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">Pocketly</div>
+
+      <div class="footer-bottom">
+        <p>Prices and offers are entered by you. Pocketly does not check live listings or merchant terms, and its results are estimates for learning — not financial advice.</p>
+        <p>© <span id="year">2026</span> Pocketly · <a href="$BLOOD_REPO_URL" target="_blank" rel="noopener">Rendered with Blood on GitHub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+"""
+}
+
+pub fn robots_txt() -> str {
+    """
+User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}sitemap.xml
+"""
+}
+
+pub fn sitemap_xml() -> str {
+    """
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>$SITE_URL</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+"""
+}
+
+pub fn not_found_page() -> str {
+    """
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Pocketly</title>
+  <meta name="theme-color" content="#0c0b09">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg?v=gold">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="main" class="section">
+    <div class="container" style="text-align:center; padding-block: 96px;">
+      <p class="eyebrow">404</p>
+      <h1 class="section-title">This page wandered off the <em>ledger.</em></h1>
+      <p class="section-lede" style="margin: 18px auto 28px;">The page you asked for does not exist. Head back to the Pocketly home page and keep shopping smarter.</p>
+      <a class="btn btn-primary" href="/">Back to Pocketly</a>
+    </div>
+  </main>
+</body>
+</html>
+"""
+}

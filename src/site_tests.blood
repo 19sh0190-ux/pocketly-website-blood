@@ -1,0 +1,192 @@
+namespace pocketly_blood
+
+// ---------------------------------------------------------------------------
+// Content tests for the Blood-rendered landing page.
+//
+// These guard the clone against silent content drift: every section, every
+// tool, and every generated crawler file has to be present in the output.
+// ---------------------------------------------------------------------------
+
+fn page() -> str {
+    render_page()
+}
+
+test "page renders the document shell, metadata and canonical URL" {
+    let doc = page()
+    assert std.text.starts_with(doc, "<!doctype html>")
+    assert std.text.contains(doc, "<html lang=\"en\">")
+    assert std.text.contains(doc, "<title>Pocketly — Shop smarter with every rupee</title>")
+    assert std.text.contains(doc, "<meta charset=\"utf-8\">")
+    assert std.text.contains(doc, "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">")
+    assert std.text.contains(doc, "<link rel=\"canonical\" href=\"$SITE_URL\">")
+    assert std.text.contains(doc, "<meta name=\"generator\" content=\"Pocketly Blood")
+    assert std.text.contains(doc, "<link rel=\"stylesheet\" href=\"styles.css\">")
+    assert std.text.contains(doc, "<script src=\"script.js\"></script>")
+    assert std.text.contains(doc, "</html>")
+}
+
+test "no Blood interpolation placeholders leak into the rendered HTML" {
+    let doc = page()
+    let dollar = "$"
+    assert !std.text.contains(doc, "${dollar}{")
+    assert !std.text.contains(doc, "${dollar}APP_URL")
+    assert !std.text.contains(doc, "${dollar}SITE_URL")
+    assert !std.text.contains(doc, "${dollar}BLOOD_REPO_URL")
+}
+
+test "header and hero render the Pocketly brand, headline and calls to action" {
+    let doc = page()
+    assert std.text.count(doc, "class=\"brand\"") == 2
+    assert std.text.contains(doc, "<h1 class=\"hero-title\">Shop smarter<br>with <em>every rupee.</em></h1>")
+    assert std.text.contains(doc, "id=\"siteHeader\"")
+    assert std.text.contains(doc, "id=\"navToggle\"")
+    assert std.text.contains(doc, "id=\"siteNav\"")
+    for target in ["#platforms", "#tools", "#why", "#download"] {
+        assert std.text.contains(doc, "href=\"$target\"")
+    }
+    assert std.text.contains(doc, "href=\"$APP_URL\"")
+    assert std.text.contains(doc, "href=\"$AI_URL\"")
+    assert std.text.contains(doc, "href=\"$WEB_REPO_URL\"")
+    assert std.text.contains(doc, "href=\"$WEB_REPO_URL/commits/main\"")
+    assert std.text.contains(doc, "href=\"$ANDROID_REPO_URL/commits/main\"")
+    assert std.text.contains(doc, "id=\"top\"")
+    assert std.text.contains(doc, "id=\"main\"")
+}
+
+test "hero preview composition includes the verdict card and floating cards" {
+    let doc = page()
+    assert std.text.contains(doc, "class=\"verdict-card\"")
+    assert std.text.contains(doc, "class=\"float-card float-privacy\"")
+    assert std.text.contains(doc, "class=\"float-card float-budget\"")
+    assert std.text.contains(doc, "class=\"float-coin\"")
+    assert std.text.contains(doc, "Grain House wins at ₹0.0694 per g.")
+    assert std.text.contains(doc, "class=\"vc-bar\"><i style=\"width:92.8%\"></i>")
+    assert std.text.contains(doc, "class=\"phone-progress\"><i style=\"width:42%\"></i>")
+}
+
+test "stats strip renders the four Pocketly headline numbers from Blood data" {
+    let doc = page()
+    let list = stats()
+    assert list.len() == 4
+    assert std.text.count(doc, "class=\"stat reveal\"") == 4
+    for s in list {
+        assert std.text.contains(doc, "<strong>${s.value}</strong><span>${s.label}</span>")
+        assert std.text.contains(doc, s.icon)
+    }
+    assert std.text.contains(doc, "<strong>13</strong><span>practical deal tools</span>")
+    assert std.text.contains(doc, "<strong>0</strong><span>servers or accounts</span>")
+    assert std.text.contains(doc, "<strong>100%</strong><span>on-device calculations</span>")
+}
+
+test "what-is-Pocketly flow renders three steps, one highlighted" {
+    let doc = page()
+    assert std.text.count(doc, "class=\"flow-step reveal\"") == 2
+    assert std.text.count(doc, "class=\"flow-step highlight reveal\"") == 1
+    for step in flow_steps() {
+        assert std.text.contains(doc, html.escape_text(step.title))
+        assert std.text.contains(doc, html.escape_text(step.body))
+        assert std.text.contains(doc, step.icon)
+    }
+}
+
+test "platforms section renders both cards, the comparison table, and links" {
+    let doc = page()
+    assert std.text.contains(doc, "class=\"platform-card web reveal\"")
+    assert std.text.contains(doc, "class=\"platform-card android reveal\"")
+    assert std.text.contains(doc, "class=\"compare-wrap reveal\"")
+    assert std.text.count(doc, "<tr><th scope=\"row\">") == 7
+    let rows = compare_rows()
+    assert rows.len() == 7
+    for row in rows {
+        assert std.text.contains(doc, "<tr><th scope=\"row\">${row.feature}</th><td>${row.web}</td><td>${row.android}</td></tr>")
+    }
+    assert std.text.contains(doc, "href=\"$ANDROID_ACTIONS_URL\"")
+    assert std.text.contains(doc, "href=\"$ANDROID_REPO_URL\"")
+    assert std.text.contains(doc, "com.sh0190ux.smartbuyer")
+}
+
+test "all 13 tool cards render with titles, descriptions and two featured demos" {
+    let doc = page()
+    let list = tools()
+    assert list.len() == 13
+    assert std.text.count(doc, "class=\"tool-card") == 13
+    assert std.text.count(doc, "tool-card featured reveal") == 2
+    assert std.text.count(doc, "class=\"tool-demo\"") == 2
+    assert std.text.count(doc, "class=\"tool-cta reveal\"") == 1
+    for tool in list {
+        assert std.text.contains(doc, "class=\"tool-num\">${tool.number}</span>")
+        assert std.text.contains(doc, "<h3>${html.escape_text(tool.title)}</h3>")
+        assert std.text.contains(doc, "<p>${html.escape_text(tool.description)}</p>")
+        if tool.demo.present {
+            assert std.text.contains(doc, html.escape_text(tool.demo.meta))
+            assert std.text.contains(doc, "${tool.demo.row1_value}")
+            assert std.text.contains(doc, "${tool.demo.row2_value}")
+        }
+    }
+    assert std.text.contains(doc, "<h3>True unit price</h3>")
+    assert std.text.contains(doc, "<h3>Repair vs. replace</h3>")
+    assert std.text.contains(doc, "₹0.0694 / g")
+    assert std.text.contains(doc, "₹1,050.00")
+}
+
+test "tools extras and the why-Pocketly bento grid are present" {
+    let doc = page()
+    assert std.text.contains(doc, "class=\"tools-extra reveal\"")
+    for tag in extra_tags() {
+        assert std.text.contains(doc, "<span>${tag}</span>")
+    }
+    assert std.text.count(doc, "class=\"why-card") == 6
+    assert std.text.count(doc, "why-card why-featured reveal") == 1
+    assert std.text.count(doc, "why-card why-small reveal") == 2
+    assert std.text.count(doc, "why-card why-wide reveal") == 1
+    assert std.text.count(doc, "why-card why-half reveal") == 2
+    assert std.text.contains(doc, "class=\"privacy-panel\"")
+    for heading in ["Private by design", "Works offline", "Cross-platform", "Transparent math", "Made for Indian shopping", "Open source &amp; free"] {
+        assert std.text.contains(doc, "<h3>$heading</h3>")
+    }
+}
+
+test "download cards and developer quick-start tabs render" {
+    let doc = page()
+    assert std.text.contains(doc, "id=\"download\"")
+    assert std.text.contains(doc, "class=\"download-card web reveal\"")
+    assert std.text.contains(doc, "class=\"download-card android reveal\"")
+    assert std.text.contains(doc, "class=\"build-card reveal\"")
+    assert std.text.count(doc, "data-code-tab=") == 3
+    assert std.text.count(doc, "data-code-panel=") == 3
+    assert std.text.contains(doc, "data-code-tab=\"web\"")
+    assert std.text.contains(doc, "data-code-tab=\"android\"")
+    assert std.text.contains(doc, "data-code-tab=\"blood\"")
+    assert std.text.contains(doc, "data-code-panel=\"blood\" hidden")
+    assert std.text.contains(doc, "href=\"$BLOOD_REPO_URL\"")
+    assert std.text.contains(doc, "href=\"$ISSUES_URL\"")
+    assert std.text.contains(doc, "href=\"$ANDROID_PREVIEW_URL\"")
+}
+
+test "footer includes product and developer links plus the generated year hook" {
+    let doc = page()
+    assert std.text.contains(doc, "class=\"site-footer\"")
+    assert std.text.contains(doc, "<span id=\"year\">2026</span>")
+    assert std.text.contains(doc, "class=\"footer-wordmark\"")
+    assert std.text.contains(doc, "class=\"footer-badges\"")
+    assert std.text.count(doc, "class=\"footer-col\"") == 2
+    assert std.text.contains(doc, "Shop smarter with every rupee.")
+}
+
+test "crawler files and the 404 page are generated from Blood" {
+    let robots = robots_txt()
+    assert std.text.starts_with(robots, "User-agent: *")
+    assert std.text.contains(robots, "Allow: /")
+    assert std.text.contains(robots, "Sitemap: ${SITE_URL}sitemap.xml")
+
+    let sitemap = sitemap_xml()
+    assert std.text.starts_with(sitemap, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
+    assert std.text.contains(sitemap, "<loc>$SITE_URL</loc>")
+    assert std.text.contains(sitemap, "<urlset")
+
+    let missing = not_found_page()
+    assert std.text.starts_with(missing, "<!doctype html>")
+    assert std.text.contains(missing, "<title>Page not found — Pocketly</title>")
+    assert std.text.contains(missing, "class=\"eyebrow\">404</p>")
+    assert std.text.contains(missing, "href=\"/styles.css\"")
+}

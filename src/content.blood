@@ -1,0 +1,271 @@
+namespace pocketly_blood
+
+// ---------------------------------------------------------------------------
+// Pocketly Blood — shared content and links
+//
+// The marketing copy lives here as data and is rendered to HTML by the
+// Blood functions in site_*.blood. Keeping the copy in Blood (rather than a
+// checked-in index.html) is what makes this a Blood-native implementation.
+// ---------------------------------------------------------------------------
+
+pub const APP_URL: str = "https://app.pocketly.is-a.dev/"
+pub const AI_URL: str = "https://ai.pocketly.is-a.dev/"
+pub const WEB_REPO_URL: str = "https://github.com/19sh0190-ux/pocketly"
+pub const ANDROID_REPO_URL: str = "https://github.com/19sh0190-ux/pocketly-android"
+pub const ISSUES_URL: str = "https://github.com/19sh0190-ux/pocketly/issues"
+pub const BLOOD_REPO_URL: str = "https://github.com/19sh0190-ux/pocketly-blood"
+pub const ANDROID_ACTIONS_URL: str = "https://github.com/19sh0190-ux/pocketly-android/actions/workflows/android.yml"
+pub const ANDROID_PREVIEW_URL: str = "https://19sh0190-ux.github.io/pocketly-android/"
+pub const SITE_URL: str = "https://19sh0190-ux.github.io/pocketly-blood/"
+pub const AUTHOR_URL: str = "https://github.com/19sh0190-ux"
+
+pub struct Stat {
+    pub icon: str,
+    pub value: str,
+    pub label: str,
+}
+
+pub fn stats() -> [Stat; 4] {
+    [
+        Stat {
+            icon: r##"<svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.7"/></svg>"##,
+            value: "13",
+            label: "practical deal tools",
+        },
+        Stat {
+            icon: r##"<svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 2.9 8.3 7 9.5 4.1-1.2 7-5.1 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>"##,
+            value: "0",
+            label: "servers or accounts",
+        },
+        Stat {
+            icon: r##"<svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><rect x="2.5" y="4" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="15" y="9" width="6.5" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M6 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>"##,
+            value: "2",
+            label: "ways to run it: web &amp; Android",
+        },
+        Stat {
+            icon: r##"<svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3.5" stroke="currentColor" stroke-width="1.7"/><path d="m8.8 12.2 2.2 2.2 4.2-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>"##,
+            value: "100%",
+            label: "on-device calculations",
+        },
+    ]
+}
+
+pub struct FlowStep {
+    pub number: str,
+    pub icon: str,
+    pub title: str,
+    pub body: str,
+    pub highlight: bool,
+}
+
+pub fn flow_steps() -> [FlowStep; 3] {
+    [
+        FlowStep {
+            number: "01",
+            icon: r##"<svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>"##,
+            title: "You enter the offer",
+            body: "Sticker price, discount, extra fees, pack size, tenure, or the items in your cart.",
+            highlight: false,
+        },
+        FlowStep {
+            number: "02",
+            icon: r##"<svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 8h8M8 12h2m2 0h1m2 0h1M8 16h2m2 0h1m2 0h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>"##,
+            title: "Pocketly does the math",
+            body: "Unit prices, break-even points, effective rates, future value, and budget checks run instantly.",
+            highlight: true,
+        },
+        FlowStep {
+            number: "03",
+            icon: r##"<svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>"##,
+            title: "You get a clear verdict",
+            body: "“Grain House wins at ₹0.0694 per g.” Add a note, save it to your report, and decide calmly.",
+            highlight: false,
+        },
+    ]
+}
+
+pub struct Tool {
+    pub number: str,
+    pub title: str,
+    pub description: str,
+    pub demo: ToolDemo,
+}
+
+pub struct ToolDemo {
+    pub present: bool,
+    pub tag: str,
+    pub tag_class: str,
+    pub meta: str,
+    pub row1_label: str,
+    pub row1_value: str,
+    pub row2_label: str,
+    pub row2_value: str,
+    pub row2_class: str,
+    pub percent: str,
+    pub bar_class: str,
+}
+
+fn no_demo() -> ToolDemo {
+    ToolDemo {
+        present: false,
+        tag: "",
+        tag_class: "",
+        meta: "",
+        row1_label: "",
+        row1_value: "",
+        row2_label: "",
+        row2_value: "",
+        row2_class: "",
+        percent: "0",
+        bar_class: "",
+    }
+}
+
+pub fn tools() -> [Tool; 13] {
+    [
+        Tool {
+            number: "01",
+            title: "True unit price",
+            description: "Compare the real cost per gram, millilitre, or piece after discounts and delivery.",
+            demo: ToolDemo {
+                present: true,
+                tag: "Best value",
+                tag_class: "tool-demo-tag",
+                meta: "Grain House · 5 kg",
+                row1_label: "Net cost",
+                row1_value: "₹346.75",
+                row2_label: "Unit price",
+                row2_value: "₹0.0694 / g",
+                row2_class: "gold",
+                percent: "92.8",
+                bar_class: "",
+            },
+        },
+        Tool {
+            number: "02",
+            title: "Offer decoder",
+            description: "See through “buy X get Y free” bundles and capped cashback with the fine print applied.",
+            demo: no_demo(),
+        },
+        Tool {
+            number: "03",
+            title: "Marketing trick scanner",
+            description: "Flag six common pressure tactics and get a risk read from 0 to 6.",
+            demo: no_demo(),
+        },
+        Tool {
+            number: "04",
+            title: "Need vs. want",
+            description: "Pause on wants, compare total cost and future value, and see the cost per use.",
+            demo: no_demo(),
+        },
+        Tool {
+            number: "05",
+            title: "Shrinkflation detector",
+            description: "Spot hidden price hikes when a pack keeps its sticker price but loses quantity.",
+            demo: no_demo(),
+        },
+        Tool {
+            number: "06",
+            title: "EMI & BNPL decoder",
+            description: "Find the true total cost of “no-cost” EMI against paying cash today.",
+            demo: no_demo(),
+        },
+        Tool {
+            number: "07",
+            title: "Subscription drain",
+            description: "See the 1, 5, and 10-year cost of auto-renewals and what investing that money could become.",
+            demo: no_demo(),
+        },
+        Tool {
+            number: "08",
+            title: "Smart cart & budget guard",
+            description: "Build your cart, separate needs from wants, and watch the budget bar fill up.",
+            demo: ToolDemo {
+                present: true,
+                tag: "Smart cart",
+                tag_class: "",
+                meta: "42% of budget used",
+                row1_label: "Total cart spend",
+                row1_value: "₹1,050.00",
+                row2_label: "Budget remaining",
+                row2_value: "₹1,450.00",
+                row2_class: "green",
+                percent: "42",
+                bar_class: "green",
+            },
+        },
+        Tool {
+            number: "09",
+            title: "Work-time converter",
+            description: "Turn a price into hours of your working life and ask whether it is worth it.",
+            demo: no_demo(),
+        },
+        Tool {
+            number: "10",
+            title: "Cost-per-use estimator",
+            description: "Compare what an item costs each time you use it and get a cool-down verdict.",
+            demo: no_demo(),
+        },
+        Tool {
+            number: "11",
+            title: "Bundle vs. single",
+            description: "Check whether a combo is a true saver or just extra spending on things you don't need.",
+            demo: no_demo(),
+        },
+        Tool {
+            number: "12",
+            title: "Fair bank-offer split",
+            description: "Split a card discount fairly with a friend — proportional or 50/50 — and copy the bill to WhatsApp.",
+            demo: no_demo(),
+        },
+        Tool {
+            number: "13",
+            title: "Repair vs. replace",
+            description: "Use the 50% rule and remaining life to decide between fixing an item and replacing it.",
+            demo: no_demo(),
+        },
+    ]
+}
+
+pub fn extra_tags() -> [str; 6] {
+    ["Decision notes", "Saved report", "PDF print", "Glossary", "Research references", "Dark &amp; light theme"]
+}
+
+pub struct CompareRow {
+    pub feature: str,
+    pub web: str,
+    pub android: str,
+}
+
+pub fn compare_rows() -> [CompareRow; 7] {
+    [
+        CompareRow {
+            feature: "Fresh install / update",
+            web: "Open a link or install as PWA",
+            android: "Download APK from GitHub Actions, then install",
+        },
+        CompareRow { feature: "All 13 tools + report", web: "Yes", android: "Yes" },
+        CompareRow {
+            feature: "Works without internet",
+            web: "After first load (service worker)",
+            android: "Yes, assets are bundled",
+        },
+        CompareRow {
+            feature: "Where notes &amp; progress live",
+            web: "Your browser's local storage",
+            android: "On-device WebView storage",
+        },
+        CompareRow { feature: "Theme", web: "Dark &amp; light", android: "Dark &amp; light" },
+        CompareRow {
+            feature: "iPhone &amp; iPad",
+            web: "Yes — Safari, Add to Home Screen",
+            android: "Not available",
+        },
+        CompareRow {
+            feature: "Best for",
+            web: "Any device, always current",
+            android: "An installable app icon without the browser",
+        },
+    ]
+}
